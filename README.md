@@ -1,10 +1,10 @@
 # Claude Code API Proxy
 
-This repo contains a simple Docker Compose setup that exposes an OpenAI-compatible API server (via LiteLLM) which is able to utilize the Claude Code API - an API which usually cannot be used outside of the official tool due to restrictions imposed by Anthropic.
+This repo contains a simple Docker Compose setup that exposes an OpenAI-compatible API server (via LiteLLM) which is able to utilize the API used by Claude Code - an API which usually cannot be used outside of the official tool due to restrictions imposed by Anthropic.
 
 This allows you to use your Claude Code subscription with third-party applications like Open Web UI.
 
-This proxy works around the restrictions imposed by Anthropic by effectively spoofing Claude Code using a custom LiteLLM hook (seen in [claude_code_spoof.py](config/claude_code_spoof.py)). This makes all requests appear to originate from the CLI tool and therefore be accepted by the API.
+This proxy works around the restrictions imposed by Anthropic by effectively spoofing Claude Code using a custom LiteLLM hook (seen in [claude_code_spoof.py](config/claude_code_spoof.py)). This makes all requests appear to originate from the Claude Code CLI and therefore be accepted by the API.
 
 From a user's perspective, there is no need to understand the underlying mechanics of this spoofing - simply interact with a standard OpenAI-compatible API using a fixed API key.
 
