@@ -1,0 +1,15 @@
+litellm_settings:
+  drop_params: True
+  callbacks: 
+    - claude_code_spoof.hook
+
+model_list:
+  - model_name: claude-code-sonnet-4-5
+    litellm_params:
+      model: anthropic/claude-sonnet-4-5-20250929
+      api_key: os.environ/ANTHROPIC_CLAUDE_CODE_API_KEY
+
+  - model_name: claude-code-opus-4-5
+    litellm_params:
+      model: anthropic/claude-opus-4-5-20251101
+      api_key: os.environ/ANTHROPIC_CLAUDE_CODE_API_KEY

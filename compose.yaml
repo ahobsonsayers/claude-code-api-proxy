@@ -1,0 +1,31 @@
+services:
+  proxy:
+    container_name: claude-code-api-proxy
+    image: ghcr.io/berriai/litellm:main-stable
+    restart: unless-stopped
+    ports:
+      - 4000:4000
+    volumes:
+      - ./config/config.yaml:/app/config.yaml
+      - ./config/claude_code_spoof.py:/app/claude_code_spoof.py
+    environment:
+      LITELLM_MASTER_KEY: sk-1234567890
+    env_file:
+      # .env.secrets must provide the following env vars
+      # - ANTHROPIC_CLAUDE_CODE_API_KEY
+      - .env.secrets
+    command:
+      - --config=/app/config.yaml
+
+  webui:
+    container_name: open-webui
+    image: ghcr.io/open-webui/open-webui:main
+    restart: unless-stopped
+    ports:
+      - 3030:8080
+    volumes:
+      - ~/open-webui:/app/backend/data
+    environment:
+      - OPENAI_API_BASE_URL=http://proxy:4000
+      - OPENAI_API_KEY=sk-1234567890
+      - WEBUI_AUTH=false
