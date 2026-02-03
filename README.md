@@ -54,8 +54,8 @@ You can then access:
 
 ## Configuration
 
-As this example is using LiteLLM to provide the proxy, it is possible to configure it with other models by modifying the [config.yaml](./config/config.yaml) files ([docs here](https://docs.litellm.ai/docs/proxy/configs)).
+As this example is using LiteLLM to provide the proxy, it is possible to configure it with other models by modifying the [config.yaml](./config/config.yaml) file ([docs here](https://docs.litellm.ai/docs/proxy/configs)).
 
-This particular setup uses a custom hook, defined in in [claude_code_spoof.py](config/claude_code_spoof.py), to spoof requests to the Claude Code API. If you want to add and use new/different models provided by the Claude Code API, you will need to ensure the requests are properly modified to spoof Claude Code.
+This particular setup uses a custom hook, defined in [claude_code_spoof.py](config/claude_code_spoof.py), to modify requests to the Anthropic APInti spoof requests Claude Code. If you want to add and use new/different models provided by Anthropic, using your Claude Code subscription, you will need to ensure the requests are properly modified by this hook to spoof Claude Code.
 
-To do this, make sure the `model_name` in the `config.yaml` has the prefix `claude-code-` - see the current [config.yaml](./config/config.yaml) for examples. The custom hook will look for requests to models with this name prefix and will appropriately modify the request to spoof Claude Code.
+To do this, make sure the `model_name` in the `config.yaml` has the prefix `claude-code-` - see the current [config.yaml](./config/config.yaml) for examples. The custom hook will look for requests to models with this name prefix and will appropriately modify the request.
